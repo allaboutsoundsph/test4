@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>500GB HDD – All About Sounds PH</title>
+
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f5f5f5;}
+
+.header{
+background:#ee4d2d;
+color:white;
+padding:12px;
+text-align:center;
+font-weight:bold;
+font-size:18px;
+}
+
+.trust{
+background:#fff3e0;
+color:#d97706;
+text-align:center;
+padding:6px;
+font-size:13px;
+font-weight:bold;
+}
+
+.container{
+max-width:650px;
+margin:auto;
+padding:10px;
+padding-bottom:120px;
+}
+
+.card{
+background:white;
+border-radius:10px;
+padding:14px;
+margin-bottom:10px;
+box-shadow:0 1px 4px rgba(0,0,0,0.08);
+}
+
+.price{
+color:#ee4d2d;
+font-size:28px;
+font-weight:bold;
+}
+.old{
+text-decoration:line-through;
+color:#888;
+font-size:14px;
+}
+
+.rating{
+color:#ffb300;
+font-size:14px;
+margin-top:4px;
+}
+
+.stock{
+background:#fff7f5;
+border-left:4px solid #ee4d2d;
+padding:8px;
+margin-top:8px;
+font-size:14px;
+font-weight:bold;
+color:#ee4d2d;
+}
+
+label{font-size:13px;font-weight:bold;}
+.guide{font-size:12px;color:#666;margin-bottom:6px;}
+
+input, textarea{
+width:100%;
+padding:12px;
+margin-bottom:10px;
+border-radius:6px;
+border:1px solid #ddd;
+font-size:14px;
+}
+
+textarea{
+border:2px solid #ee4d2d;
+background:#fff7f5;
+}
+
+/* Sticky Bar */
+.buybar{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+background:white;
+box-shadow:0 -2px 8px rgba(0,0,0,0.1);
+padding:10px;
+display:flex;
+gap:10px;
+z-index:999;
+}
+
+.buybar button{
+flex:1;
+padding:14px;
+border:none;
+border-radius:8px;
+font-size:16px;
+font-weight:bold;
+}
+
+.chatbtn{background:#0084ff;color:white;}
+.buybtn{background:#ee4d2d;color:white;}
+
+/* Thank You */
+#thankYou{
+display:none;
+position:fixed;
+top:0;
+left:0;
+right:0;
+bottom:0;
+background:rgba(0,0,0,0.7);
+justify-content:center;
+align-items:center;
+z-index:1000;
+}
+.popup-box{
+background:white;
+padding:20px;
+border-radius:10px;
+text-align:center;
+max-width:300px;
+}
+
+/* Fake Buyer Popup */
+#buyerPopup{
+position:fixed;
+bottom:90px;
+left:10px;
+background:white;
+padding:10px 14px;
+border-radius:8px;
+box-shadow:0 3px 10px rgba(0,0,0,0.2);
+font-size:13px;
+display:none;
+z-index:998;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">All About Sounds PH</div>
+
+<div class="trust">
+🚚 FREE SHIPPING TODAY • Cash on Delivery • Trusted Seller
+</div>
+
+<div class="container">
+
+<div class="card">
+<h3>500GB External HDD – Complete DJ Music Set</h3>
+
+<div class="price">
+₱1,500 <span class="old">₱3,500</span>
+</div>
+
+<div class="rating">
+★★★★★ 4.9 | 1,200+ Sold
+</div>
+
+<div class="stock">
+Only <span id="stockCount">5</span> units left today!
+</div>
+</div>
+
+<div class="card">
+<h3>Checkout (Cash on Delivery)</h3>
+
+<form id="orderForm" action="https://formsubmit.co/solenjerllyn04@gmail.com" method="POST">
+<input type="hidden" name="_captcha" value="false">
+
+<label>Full Name</label>
+<input type="text" name="name" required>
+
+<label>Mobile Number</label>
+<input type="tel" name="phone" placeholder="09XXXXXXXXX" required>
+
+<label>Complete Address</label>
+<div class="guide">Guide: House No., Street, Brgy, Municipality/City</div>
+<textarea name="address" required></textarea>
+
+<label>Nearest Landmark</label>
+<input type="text" name="landmark" required>
+</form>
+
+</div>
+
+</div>
+
+<!-- Sticky Bar -->
+<div class="buybar">
+<button class="chatbtn" onclick="openMessenger()">Chat Seller</button>
+<button class="buybtn" onclick="document.getElementById('orderForm').requestSubmit()">Buy Now (COD)</button>
+</div>
+
+<!-- Fake Buyer -->
+<div id="buyerPopup"></div>
+
+<!-- Thank You -->
+<div id="thankYou">
+<div class="popup-box">
+<h3>Thank you for your order!</h3>
+<p>
+Estimated Delivery:<br>
+2–3 days Visayas<br>
+3–5 days Luzon<br>
+4–8 days Mindanao
+</p>
+<p>Opening Messenger...</p>
+</div>
+</div>
+
+<script>
+// Messenger button
+function openMessenger(){
+window.open("https://m.me/allaboutsoundsphmain","_blank");
+}
+
+// Phone validation
+function isInvalidPhone(phone){
+return !/^09\d{9}$/.test(phone);
+}
+
+// Submit
+document.getElementById("orderForm").addEventListener("submit", function(e){
+e.preventDefault();
+
+let name=this.name.value.trim();
+let phone=this.phone.value.trim();
+let address=this.address.value.trim();
+let landmark=this.landmark.value;
+
+if(isInvalidPhone(phone)){
+alert("Enter a valid Philippine mobile number (09XXXXXXXXX).");
+return;
+}
+
+document.getElementById("thankYou").style.display="flex";
+
+setTimeout(()=>{this.submit();},1000);
+
+let msg=`New COD Order:
+Name: ${name}
+Phone: ${phone}
+Address: ${address}
+Landmark: ${landmark}
+Payment: Cash on Delivery
+
+Please confirm my order.`;
+
+setTimeout(()=>{
+window.open("https://m.me/allaboutsoundsphmain?text=" + encodeURIComponent(msg),"_blank");
+},6000);
+});
+
+// Fake Buyer Popup
+const names=["Maria","John","Anna","Mark","Liza","Carlo","Jenny","Paul"];
+const places=["Iloilo","Cebu","Manila","Davao","Bacolod","Guimaras"];
+
+function showBuyer(){
+let popup=document.getElementById("buyerPopup");
+let name=names[Math.floor(Math.random()*names.length)];
+let place=places[Math.floor(Math.random()*places.length)];
+popup.innerText=name+" from "+place+" just ordered";
+popup.style.display="block";
+setTimeout(()=>{popup.style.display="none";},4000);
+}
+setInterval(showBuyer,7000);
+
+// Auto Decreasing Stock
+let stock = Math.floor(Math.random()*3)+4; // 4–6 start
+document.getElementById("stockCount").innerText = stock;
+
+setInterval(()=>{
+if(stock>2){
+stock--;
+document.getElementById("stockCount").innerText = stock;
+}
+},20000);
+</script>
+
+</body>
+</html>
